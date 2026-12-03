@@ -88,7 +88,7 @@ class trade {
      * @param int|null $id If > 0, load the record with this ID from the DB.
      * @param stdClass|null $record If set, hydrate from this record.
      */
-    public function __construct(int|null $id = 0, stdClass $record = null) {
+    public function __construct(int|null $id = 0, ?stdClass $record = null) {
         // Evaluate the callable default for hashcode upfront; from_record() will
         // override this with the stored value if a record is provided.
         $this->hashcode = random_string(6);

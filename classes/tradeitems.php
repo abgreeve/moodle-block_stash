@@ -75,7 +75,7 @@ class tradeitems {
      * @param int|null $id If > 0, load the record with this ID from the DB.
      * @param stdClass|null $record If set, hydrate from this record.
      */
-    public function __construct(int|null $id = 0, stdClass $record = null) {
+    public function __construct(int|null $id = 0, ?stdClass $record = null) {
         if ($id > 0) {
             $this->id = $id;
             $this->read();
