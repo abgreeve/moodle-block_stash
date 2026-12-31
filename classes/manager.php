@@ -1217,7 +1217,7 @@ class manager {
 
         $record = $DB->get_record('block_instances', ['parentcontextid' => $this->context->id, 'blockname' => 'stash'],
                 '*', MUST_EXIST);
-        $config = unserialize(base64_decode($record->configdata));
+        $config = unserialize(base64_decode($record->configdata ?? ''));
 
         return isset($config->title) ? format_string($config->title) : format_string(get_string('pluginname', 'block_stash'));
     }
@@ -1234,7 +1234,7 @@ class manager {
             global $DB;
             $record = $DB->get_record('block_instances', ['parentcontextid' => $this->context->id, 'blockname' => 'stash'],
                     '*', MUST_EXIST);
-            $this->config = unserialize(base64_decode($record->configdata));
+            $this->config = unserialize(base64_decode($record->configdata ?? ''));
         }
         return $this->config->$key ?? $default;
     }
@@ -1244,7 +1244,7 @@ class manager {
         if (!isset($this->config)) {
             $record = $DB->get_record('block_instances', ['parentcontextid' => $this->context->id, 'blockname' => 'stash'],
                         '*', MUST_EXIST);
-            $this->config = unserialize(base64_decode($record->configdata));
+            $this->config = unserialize(base64_decode($record->configdata ?? ''));
         }
         if (!$this->config) {
             $this->config = new stdClass();
