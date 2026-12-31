@@ -60,4 +60,15 @@ final class manager_test extends \advanced_testcase {
         $this->assertEmpty($manager1->get_leaderboard_settings());
         $this->assertCount(1, $manager2->get_leaderboard_settings());
     }
+
+    /**
+     * A block that has never been configured falls back to the default values.
+     */
+    public function test_config_of_unconfigured_block(): void {
+        $this->resetAfterTest();
+        $manager = $this->create_manager();
+
+        $this->assertSame(get_string('pluginname', 'block_stash'), $manager->get_stash_title());
+        $this->assertSame('default', $manager->get_config_entry('leaderboard', 'default'));
+    }
 }
